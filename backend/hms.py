@@ -4,9 +4,6 @@ from titlecase import titlecase
 
 
 class Hms:
-    def __init__(self, driver):
-        self.driver = driver
-
     def get_all_resturaunts(self):
         print("Getting HMS certified listing...")
         response = requests.get(

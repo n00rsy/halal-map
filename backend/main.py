@@ -5,42 +5,10 @@ from datetime import datetime
 from gmaps_driver import GmapsDriver
 from hfsaa import Hfsaa
 from hms import Hms
-from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.chrome.service import Service
 
 GMAPS_API_KEY = os.getenv('GMAPS_API_KEY')
 LOCATIONS_FILEPATH = os.getenv('LOCATIONS_FILEPATH')
 GMAPS_CACHE_FILEPATH = os.getenv('GMAPS_CACHE_FILEPATH')
-
-
-def setup_selenium():
-    chrome_service = Service('/usr/bin/chromedriver')
-    chrome_options = Options()
-    options = [
-    "--headless",
-    "--window-size=1920,1200",
-    "--ignore-certificate-errors",
-    "--disable-extensions",
-    "--no-sandbox",
-    "--disable-dev-shm-usage"
-    "--disable-web-security",
-    "--allow-running-insecure-content"
-    ]
-    for option in options:
-        chrome_options.add_argument(option)
-    
-    # Enable performance logging to capture network requests
-    chrome_options.set_capability('goog:loggingPrefs', {
-        'performance': 'ALL',
-        'browser': 'ALL'
-    })
-    
-    # Enable CDP (Chrome DevTools Protocol) for network monitoring
-    chrome_options.add_experimental_option('useAutomationExtension', False)
-    chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
-    
-    return webdriver.Chrome(service=chrome_service, options=chrome_options)
 
 
 def export_locations(locations, filename):
@@ -56,14 +24,8 @@ def export_locations(locations, filename):
 
 
 def get_all_resturaunts():
-    driver = setup_selenium()
-
-    hfsaa = Hfsaa(driver)
-    hms = Hms(driver)
-
-    hms_resturaunts = hms.get_all_resturaunts()
-    hfsaa_resturaunts = hfsaa.get_all_resturaunts()
-    driver.quit()
+    hms_resturaunts = Hms().get_all_resturaunts()
+    hfsaa_resturaunts = Hfsaa().get_all_resturaunts()
 
     if len(hms_resturaunts) == 0:
         raise Exception("Error: No HMS resturaunts found!")

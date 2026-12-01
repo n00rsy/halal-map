@@ -8,21 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out this repo
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
       - name: Set up Python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-      - name: Installed package list
-        run: apt list --installed
-      - name: Remove Chrome
-        run: sudo apt purge google-chrome-stable
-      - name: Remove default Chromium
-        run: sudo apt purge chromium-browser
-      - name: Install a new Chromium
-        run: sudo apt install -y chromium-browser chromium-chromedriver
       - name: Install all necessary packages
-        run: pip install requests beautifulsoup4 pandas selenium titlecase googlemaps
+        run: pip install requests beautifulsoup4 pandas titlecase googlemaps
       - name: Run the scraping script
         env:
             LOCATIONS_FILEPATH: ${{ secrets.LOCATIONS_FILEPATH }}
